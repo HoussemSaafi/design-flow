@@ -1,0 +1,13 @@
+{
+  "no": "Pas d'arrêt",
+  "yes": "Oui, vas y!",
+  "error": "Erreur",
+  "invalid_params": "paramètres invalides",
+  "are_you_sure": "Êtes-vous sûr de connecter ces 2 comptes ?",
+  "after_connection": "Après connexion, les crédits de ces deux comptes seront partagés entre eux.",
+  "irreversible": "C'est une action irréversible.",
+  "success": "Vos comptes ont été connectés avec succès ! Vous pouvez désormais utiliser vos crédits sur les deux comptes.",
+  "failure": "Échec de la connexion de vos comptes. Veuillez réessayer plus tard.",
+  "fail_get_token": "Échec de l'obtention du jeton de votre compte. Veuillez réessayer plus tard.",
+  "report_failure": "Signaler dans Discord"
+}

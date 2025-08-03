@@ -1,0 +1,13 @@
+{
+  "no": "不停",
+  "yes": "好，去吧！",
+  "error": "錯誤",
+  "invalid_params": "無效參數",
+  "are_you_sure": "您確定連接這 2 個帳户嗎？",
+  "after_connection": "連接後，兩個賬户中的積分將相互共享。",
+  "irreversible": "這是一個不可逆轉的動作。",
+  "success": "已成功關聯您的帳户！現在您可以在兩個帳户中使用您的積分。",
+  "failure": "無法連接您的帳户。請稍後再試。",
+  "fail_get_token": "無法獲取您的帳户令牌。請稍後再試。",
+  "report_failure": "報告不和諧"
+}

@@ -1,0 +1,13 @@
+{
+  "no": "No te detengas",
+  "yes": "¡Sí adelante!",
+  "error": "Error",
+  "invalid_params": "parámetros inválidos",
+  "are_you_sure": "¿Estás seguro de conectar estas 2 cuentas?",
+  "after_connection": "Después de la conexión, los créditos en estas dos cuentas se compartirán entre sí.",
+  "irreversible": "Esta es una acción irreversible.",
+  "success": "¡Conectó exitosamente sus cuentas! Ahora puedes utilizar tus créditos en ambas cuentas.",
+  "failure": "No se pudieron conectar sus cuentas. Por favor, inténtelo de nuevo más tarde.",
+  "fail_get_token": "No se pudo obtener el token de su cuenta. Por favor, inténtelo de nuevo más tarde.",
+  "report_failure": "Reportar en discordia"
+}

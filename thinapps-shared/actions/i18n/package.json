@@ -1,0 +1,24 @@
+{
+  "name": "scripts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "translate": "ts-node ./translate.ts",
+    "s2t": "ts-node ./chinese_s2t.ts",
+    "analyze": "vue-i18n-extract report --vueFiles '../webapp/src/**/*.?(vue|js|ts)' --languageFiles ../webapp/src/i18n/en-US/index.json"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google-cloud/translate": "^7.2.1",
+    "lodash": "^4.17.21",
+    "opencc-js": "^1.0.5"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.4",
+    "vue-i18n-extract": "^2.0.7"
+  }
+}

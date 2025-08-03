@@ -1,0 +1,109 @@
+// src/css/quasar.variables.scss
+
+$primary   : #6200EE;
+$secondary : #03DAC6;
+$accent    : #3700B3;
+
+$dark      : #1d1d1d;
+$dark-page : #121212;
+
+$positive  : #28BFA1;
+$negative  : #E53935;
+$info      : #5A5A5A;
+$warning   : #FFC107;
+
+$mac_close : #ff5f57;
+$mac_min   : #ffbd2e;
+$mac_max   : #27c93f;
+
+$light-primary   : #6200EE;
+$light-secondary : #03DAC6;
+$light-accent    : #3700B3;
+
+$dark-primary: #B894F6;
+
+
+
+
+.text-mac-close {
+  color: #ff5f57 !important;
+}
+.bg--mac-close {
+  background: #ff5f57 !important;
+}
+
+.text-mac-min {
+  color: #ffbd2e !important;
+}
+.bg--mac-min {
+  background: #ffbd2e !important;
+}
+
+.text-mac-max {
+  color: #27c93f !important;
+}
+.bg--mac-max {
+  background: #27c93f !important;
+}
+
+
+.text-twitter {
+  color: #1da1f2 !important;
+}
+
+.bg-twitter {
+  background: #1da1f2 !important;
+}
+
+.text-facebook {
+  color: #1877F2 !important;
+}
+
+.bg-facebook {
+  background: #1877F2 !important;
+}
+
+.text-linkedin {
+  color: #0077b5 !important;
+}
+
+.bg-linkedin {
+  background: #0077b5 !important;
+}
+
+.text-reddit {
+  color: #ff4500 !important;
+}
+
+.bg-reddit {
+  background: #ff4500 !important;
+}
+
+.text-whatsapp {
+  color: #25d366 !important;
+}
+
+.bg-whatsapp {
+  background: #25d366 !important;
+}
+
+.text-telegram {
+  color: #0088cc !important;
+}
+
+.bg-telegram {
+  background: #0088cc !important;
+}
+
+.bg-msg-bubble {
+  background: #03DAC6 !important;
+}
+
+.text-msg-bubble {
+  color: var(--q-secondary);
+  background-image: linear-gradient(
+      45deg,
+      var(--q-secondary) 25%,
+      #F2D7EE
+  );
+}

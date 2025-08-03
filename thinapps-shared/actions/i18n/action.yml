@@ -1,0 +1,44 @@
+name: Translate
+description: Translate English language to multi languages
+inputs:
+  path:
+    description: "Absolute path to your i18n folder"
+    required: true
+  token:
+    description: "Google service token, it's used to call Google translation API"
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v3
+    - name: Set up Node
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+
+    - name: Copy i18 files
+      run: cp -R ${{ inputs.path }} ${{ github.action_path }}/langs
+      shell: bash
+
+    - name: Install dependencies
+      run: yarn
+      shell: bash
+      working-directory: ${{ github.action_path }}
+
+    - name: Place google credentials
+      run: echo ${{ inputs.token }} | base64 -d > google-service-account.json
+      shell: bash
+      working-directory: ${{ github.action_path }}
+
+    - name: Run translate
+      run: yarn translate ${{ inputs.path }}
+      env:
+        GOOGLE_APPLICATION_CREDENTIALS: ./google-service-account.json
+      shell: bash
+      working-directory: ${{ github.action_path }}
+  
+    - name: Run Chinese simplified to traditional
+      run: yarn s2t ${{ inputs.path }}
+      shell: bash
+      working-directory: ${{ github.action_path }}

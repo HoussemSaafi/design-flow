@@ -1,0 +1,53 @@
+name: Frontend i18n
+
+on:
+  push:
+    paths:
+      - 'frontend/**/i18n/**'
+    branches:
+      - 'main'
+
+jobs:
+  find-paths:
+    runs-on: ubuntu-latest
+    outputs:
+      paths: ${{ steps.find.outputs.paths }}
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Get changed files and write the outputs to a Txt file
+        id: changed-files-write-output-files-txt
+        uses: tj-actions/changed-files@v37
+        with:
+          write_output_files: true
+          files: |
+            frontend/**/i18n/**
+
+      - name: Find paths with i18n folder
+        id: find
+        run: |
+          cat .github/outputs/all_changed_files.txt | sed -e 's/\/i18n.*//g' | sort | uniq > paths.txt
+          echo "paths=$(jq -R -s -c 'split("\n")[:-1]' paths.txt)" >> $GITHUB_OUTPUT
+  
+  i18n:
+    runs-on: ubuntu-latest
+    needs: find-paths
+    strategy:
+      matrix:
+        component: ${{ fromJson(needs.find-paths.outputs.paths) }}
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v3
+      - name: i18n
+        uses: jina-ai/thinapps-shared/actions/i18n@main
+        with:
+          path: ${{ github.workspace }}/${{ matrix.component }}/i18n
+          token: ${{ secrets.GOOGLE_TRANSLATE_SERVICE_ACCOUNT }}
+      
+      - if: github.event_name == 'push'
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: 'chore(frontend): internationalization'

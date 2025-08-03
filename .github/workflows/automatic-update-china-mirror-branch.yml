@@ -1,0 +1,57 @@
+name: Automatic update china mirror branch
+
+concurrency:
+  group: update-china-mirror-branch
+  cancel-in-progress: true
+
+on:
+  release:
+    types:
+      - released
+  workflow_dispatch:
+
+jobs:
+  re-merge-localization-china-feature:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v3
+        with:
+          submodules: recursive
+          token: ${{ secrets.JINA_DEV_BOT}}
+      - run: git fetch origin feat-localization-china --depth 200
+      - run: git fetch origin main --depth 200
+      - run: |
+          git config --local user.email "dev-bot@jina.ai";
+          git config --local user.name  "Jina Dev Bot";
+      - run: git checkout main
+      - run: "GIT_SEQUENCE_EDITOR=: git merge --squash origin/feat-localization-china"
+      - run: 'GIT_SEQUENCE_EDITOR=: git commit -m "feat: localization for china"'
+      - run: git push origin main:release-chinese-mirror --force
+
+  deploy-to-chinese-mirror:
+    needs: re-merge-localization-china-feature
+    uses: ./.github/workflows/deploy-to-china-mirror-site.yml
+    with:
+      branch: release-chinese-mirror
+      version: ${{ github.event.release.tag_name }}
+    secrets: inherit
+
+  alert-via-slack-if-failure:
+    if: failure()
+    needs:
+      - re-merge-localization-china-feature
+      - deploy-to-chinese-mirror
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post to Slack channel if failure
+        uses: slackapi/slack-github-action@v1.23.0
+        with:
+          # Slack channel id, channel name, or user id to post message.
+          # See also: https://api.slack.com/methods/chat.postMessage#channels
+          # You can pass in multiple channels to post to by providing a comma-delimited list of channel IDs.
+          channel-id: "alert-chinese-mirrors"
+          # For posting a simple plain text message
+          slack-message: "Automatic update to china mirror for PromptPerfect has FAILED\n${{ github.event.pull_request.html_url || github.event.head_commit.url }}"
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}

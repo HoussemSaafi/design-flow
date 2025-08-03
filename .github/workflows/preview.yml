@@ -1,0 +1,65 @@
+name: Preview
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+on:
+  pull_request:
+  push:
+    branches:
+      - 'main'
+  workflow_dispatch:
+
+jobs:
+  build-and-preview:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./webapp
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v3
+        with:
+          submodules: recursive
+          token: ${{ secrets.JINA_DEV_BOT}}
+      - name: i18n
+        uses: jina-ai/thinapps-shared/actions/i18n@main
+        with:
+          path: ${{ github.workspace }}/webapp/src/i18n
+          token: ${{ secrets.GOOGLE_TRANSLATE_SERVICE_ACCOUNT }}
+
+      - if: github.event_name == 'push'
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: 'chore: internationalization'
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: yarn
+          cache-dependency-path: 'webapp/yarn.lock'
+      - run: yarn install --frozen-lockfile
+      - run: yarn run build
+      - run: |
+          files=(404 share)
+
+          for file in "${files[@]}"; do
+            cp dist/pwa/index.html dist/pwa/${file}.html
+          done
+      - name: Deploy to Netlify
+        uses: nwtgck/actions-netlify@v1.2
+        with:
+          publish-dir: "webapp/dist/pwa"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: "Deploy from GitHub Actions"
+          enable-pull-request-comment: true
+          enable-commit-comment: false
+          overwrites-pull-request-comment: true
+          production-deploy: ${{github.ref == 'refs/heads/main' && 'true' || 'false'}}
+          alias: ${{ github.head_ref }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        timeout-minutes: 10

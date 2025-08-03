@@ -1,0 +1,13 @@
+{
+  "no": "Ininterrotto",
+  "yes": "Si Fai pure!",
+  "error": "Errore",
+  "invalid_params": "Parametri non validi",
+  "are_you_sure": "Sei sicuro di collegare questi 2 account?",
+  "after_connection": "Dopo la connessione, i crediti in questi due account verranno condivisi tra loro.",
+  "irreversible": "Questa è un'azione irreversibile.",
+  "success": "Collega i tuoi account con successo! Ora puoi utilizzare i tuoi crediti in entrambi i conti.",
+  "failure": "Impossibile connettere i tuoi account. Per favore riprova più tardi.",
+  "fail_get_token": "Impossibile ottenere il token del tuo account. Per favore riprova più tardi.",
+  "report_failure": "Segnala in Discord"
+}

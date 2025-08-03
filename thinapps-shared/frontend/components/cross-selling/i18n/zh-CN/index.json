@@ -1,0 +1,19 @@
+{
+  "learn_more": "了解更多",
+  "Rationale_slogan": "看到硬币的两面，做出理性的决定",
+  "Rationale_long": "只需输入一个悬而未决的决定，我们最新的人工智能模型就会列出利弊，生成 SWOT 分析，权衡多个选项或预测结果。通过考虑世界知识和您的角色，Rationale 可以帮助您做出理性的决定。",
+  "PromptPerfect_slogan": "将您的提示词提升至完美",
+  "PromptPerfect_long": "大型语言模型、大型模型的尖端提示词优化器。它会自动改进 GPT4、ChatGPT、MidJourney、StableDiffusion 等的提示词和提示词模板。告别低质量的 AI 生成的内容，向 PromptPerfect 的完美问好！",
+  "SceneXplain_slogan": "探索超越像素的图像叙事",
+  "SceneXplain_long": "解释图像背后错综复杂的故事。通过利用最先进的大型多模态模型的力量，SceneXplain 超越了传统字幕算法的局限性。相信 SceneXplain 可以提供引人入胜、简洁和专业的图像叙事体验。",
+  "freeTrial": "免费试用",
+  "uiAccess": "桌面",
+  "mobileFriendly": "移动的",
+  "apiAccess": "应用程序接口",
+  "newSoftware": "新的",
+  "hotUsage": "热的",
+  "JinaChat_slogan": "更多模态、更长记忆、更低成本",
+  "JinaChat_long": "JinaChat 预示着多模式聊天功能的新时代，超越了文本，包含了图像等。享受我们提供的少于 100 个词元的免费简短互动。我们的 API 使开发人员能够利用扩展的对话历史记录，消除冗余提示来构建复杂的应用程序。",
+  "BestBanner_slogan": "为任何文章创建引人注目的横幅",
+  "BestBanner_long": "在任何社交媒体平台上创建引人注目的横幅以配合您的文章。通过简单地将文章中最重要的部分提供给 BestBanner，它将生成一个独特的、无版权的横幅，您可以将其上传到任何平台。"
+}

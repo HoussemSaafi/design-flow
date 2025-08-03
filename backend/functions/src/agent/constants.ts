@@ -1,0 +1,1 @@
+export const SIMULATION_MAX_TURN_UPPER_BOUND = 100;

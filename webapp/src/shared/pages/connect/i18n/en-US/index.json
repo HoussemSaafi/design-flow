@@ -1,0 +1,14 @@
+{
+  "no": "No",
+  "yes": "Yes, go ahead!",
+  "error": "Error",
+  "invalid_params": "Invalid parameters",
+  "are_you_sure": "Are you sure to connect these two accounts?",
+  "after_connection": "After connecting the accounts, credits will be shared between the two.",
+  "irreversible": "This is an irreversible action.",
+  "success": "Successfully connected your accounts! Now you can use your credits in both accounts.",
+  "failure": "Failed to connect your accounts. Please try again later.",
+  "fail_get_token": "Failed to get your account token. Please try again later.",
+  "report_failure": "Report in Discord",
+  "go_back_to": "Go back to "
+}

@@ -1,0 +1,13 @@
+{
+  "no": "Kein Halt",
+  "yes": "Ja, fahre fort!",
+  "error": "Fehler",
+  "invalid_params": "Ungültige Parameter",
+  "are_you_sure": "Sind Sie sicher, dass Sie diese beiden Konten verbinden?",
+  "after_connection": "Nach der Verbindung werden die Guthaben auf diesen beiden Konten untereinander aufgeteilt.",
+  "irreversible": "Dies ist eine irreversible Aktion.",
+  "success": "Ihre Konten wurden erfolgreich verbunden! Jetzt können Sie Ihr Guthaben auf beiden Konten verwenden.",
+  "failure": "Die Verbindung Ihrer Konten ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal.",
+  "fail_get_token": "Ihr Konto-Token konnte nicht abgerufen werden. Bitte versuchen Sie es später noch einmal.",
+  "report_failure": "Bericht im Discord"
+}
